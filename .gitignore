@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# macOS
+.DS_Store
+
+# Environment
+.env
+*.env
+
+# Hermes agent stuff
+.hermes/
+
+# Novels with old scattered paths (those chapters/ dirs with special chars)
+# Only keep properly organized novels under novels/<title>/chapters/
+novels/第*章*/
+novels/规则怪谈：不好意思，系统又阴了/chapters/0001.json
+novels/规则怪谈：不好意思，系统又阴了/chapters/0002.json
+novels/规则怪谈：不好意思，系统又阴了/chapters/0003.json
+novels/规则怪谈：不好意思，系统又阴了/chapters/0004.json
+novels/规则怪谈：不好意思，系统又阴了/chapters/0005.json
+novels/规则怪谈：不好意思，系统又阴了/chapters/0006.json
+novels/规则怪谈：不好意思，系统又阴了/chapters/0007.json

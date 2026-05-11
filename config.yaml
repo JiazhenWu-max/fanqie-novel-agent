@@ -1,0 +1,91 @@
+# =============================================================================
+# 番茄小说自动创作系统 — 小说配置文件
+# Fanqie Novel Auto-Generator — Novel Config Template
+# =============================================================================
+# 说明: 复制此文件，修改为你自己的小说设定，然后运行:
+#   fanqie-novel auto --config your-novel.yaml
+# =============================================================================
+
+# --- 小说基本信息 ---
+novel:
+  title: "神级签到系统"            # 小说书名
+  author: "AI创作助手"             # 作者名
+  genre: "系统流"                  # 流派: 系统流/玄幻/都市/科幻/重生/穿越/游戏/仙侠
+  sub_genre: "修仙"                # 子流派 (可选)
+  description: "穿越异世界，获得神级签到系统，签到就变强！"  # 小说简介
+
+  # --- 世界观设定 ---
+  world:
+    name: "玄天大陆"               # 世界名称
+    background: "一个以修仙为主的大陆，宗门林立，强者为尊"  # 世界观背景描述
+
+    # 力量体系 (通用配置，任何类型小说都适用)
+    # For cultivation (修仙): 境界体系
+    # For urban (都市): 可以是技能等级/财富等级
+    # For system (系统流): 可以是系统等级
+    power_system:
+      name: "修仙境界"             # 力量体系名称
+      levels:                      # 力量等级列表 (从低到高)
+        - "练气"
+        - "筑基"
+        - "金丹"
+        - "元婴"
+        - "化神"
+        - "合体"
+        - "大乘"
+        - "渡劫"
+      max_level: 8                 # 最高等级索引 (从1开始)
+
+  # --- 主角设定 ---
+  protagonist:
+    name: "林风"                   # 主角名字
+    starting_power: "练气"         # 初始力量等级 (必须匹配 power_system.levels)
+    starter_skill: "基础拳法"      # 初始技能/能力
+    personality: "坚韧不拔，重情重义，有正义感"  # 性格描述
+    background: "现代地球普通青年，意外穿越到玄天大陆"  # 背景故事
+
+  # --- 系统设定 (仅系统流/游戏流需要) ---
+  system:
+    name: "神级签到系统"           # 系统名称 (无系统可删除此项)
+    stat_types: ["力量", "敏捷", "体质", "精神", "灵力"]  # 属性类型
+    rarity_levels: ["凡品", "黄品", "玄品", "地品", "天品", "圣品", "神品"]  # 稀有度等级
+
+  # --- 配角设定 (可选) ---
+  # supporting_characters:
+  #   - name: "苏小小"
+  #     role: "女主角"
+  #     description: "天玄宗天才弟子，性格活泼"
+  #   - name: "王胖子"
+  #     role: "兄弟/伙伴"
+  #     description: "主角穿越后结交的第一个朋友"
+
+  # --- 生成设定 ---
+  generation:
+    target_chapters: 500           # 目标总章节数
+    chapter_word_count: 2500       # 每章目标字数
+    language: "zh-CN"              # 语言
+    style: "网文风格 - 节奏明快，每章有爽点，对话生动，适当描写"  # 文风要求
+    plot_speed: "适中的节奏"       # 节奏: 快节奏/适中的节奏/慢热型
+
+    # 写作技能 (可选)
+    # 在 skills/ 目录下可添加自定义写作技能 YAML 文件
+    # 运行 fanqie-novel skills 查看所有可用技能
+    skills:
+      - ref-規則怪談_無所謂_系統會出手
+      - quick-paced
+      - chapter-hook
+
+# --- LLM配置 (DeepSeek) ---
+llm:
+  provider: "deepseek"
+  model: "deepseek-chat"           # 模型: deepseek-chat 或 deepseek-reasoner
+  api_key: "${DEEPSEEK_API_KEY}"   # API密钥 (从环境变量读取)
+  temperature: 0.8                 # 生成温度 (0.0-2.0, 越高越有创意)
+  max_tokens: 4096                 # 每次生成最大token数
+
+# --- 发布配置 ---
+publish:
+  platform: "fanqie"               # 发布平台
+  fanqie:
+    login_url: "https://author.fanqienovel.com/"  # 作者后台URL
+    # 账号密码将在运行时提示输入 (安全考虑，不保存在文件)

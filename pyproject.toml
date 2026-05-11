@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fanqie-novel-agent"
+version = "0.1.0"
+description = "番茄小说自动创作系统 — Fanqie Novel Auto-Generator"
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=1.0.0",
+    "pyyaml>=6.0",
+    "playwright>=1.40.0",
+    "rich>=13.0.0",
+    "pydantic>=2.0.0",
+]
+
+[project.scripts]
+fanqie-novel = "novel_agent.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
